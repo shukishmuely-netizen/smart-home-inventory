@@ -12,6 +12,7 @@ type EquipmentItem = { id?: string; list_type: string; category: string; item_na
 type ShoppingTemplate = { id: string; name: string; items: { id: string; item_name: string; category?: string | null }[] };
 type DisambiguationTask = { originalName: string; matches: Item[]; quantityToSubtract: number; removeAll: boolean };
 type WordChoiceTask = { originalName: string; options: string[]; category: string };
+import PriceCompare from './PriceCompare';
 type View = 'HOME' | 'INVENTORY' | 'SHOPPING' | 'TASKS' | 'TEMPLATES' | 'SETTINGS';
 type NoteKind = 'ok' | 'warn' | 'danger' | 'info';
 type Note = { kind: NoteKind; text: string } | null;
@@ -156,6 +157,7 @@ function HomeApp({ onSignOut }: { onSignOut: () => void }) {
   const [equipQuickAddRows, setEquipQuickAddRows] = useState([emptyEquipAddRow(), emptyEquipAddRow()]);
   const [equipQuickAddSubmitting, setEquipQuickAddSubmitting] = useState(false);
   const [equipCatGuessingRow, setEquipCatGuessingRow] = useState<number | null>(null);
+  const [showPriceCompare, setShowPriceCompare] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const [note, setNote] = useState<Note>(null);
 
@@ -1663,6 +1665,8 @@ function HomeApp({ onSignOut }: { onSignOut: () => void }) {
         {/* ---------- SHOPPING ---------- */}
         {activeView === 'SHOPPING' && (
           <>
+            <button type="button" className="btn btn-secondary mb-3" onClick={() => setShowPriceCompare(true)}>השוואת מחירים בין סופרים</button>
+            {showPriceCompare && <PriceCompare shoppingList={safeShoppingList} household={HOUSEHOLD} onClose={() => setShowPriceCompare(false)} />}
             <form onSubmit={handleQuickAddSubmit} className="card mb-4 grid gap-3">
               {quickAddRows.map((row, i) => {
                 const q = normKey(row.name);
